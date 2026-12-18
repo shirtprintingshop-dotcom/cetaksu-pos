@@ -2152,9 +2152,9 @@
         if (Array.isArray(data.quotations)) quotations = data.quotations;
         if (Array.isArray(data.orders)) orders = data.orders;
         if (typeof data.docYear === "string" && data.docYear.trim()) docYear = data.docYear.trim();
-        if (typeof data.nextOrderNum === "number") nextOrderNum = Math.max(303, data.nextOrderNum);
-        if (typeof data.nextReceiptNum === "number") nextReceiptNum = Math.max(237, data.nextReceiptNum);
-        if (typeof data.nextQuoteNum === "number") nextQuoteNum = Math.max(31, data.nextQuoteNum);
+        if (typeof data.nextOrderNum === "number" && data.nextOrderNum >= 1) nextOrderNum = Math.floor(data.nextOrderNum);
+        if (typeof data.nextReceiptNum === "number" && data.nextReceiptNum >= 1) nextReceiptNum = Math.floor(data.nextReceiptNum);
+        if (typeof data.nextQuoteNum === "number" && data.nextQuoteNum >= 1) nextQuoteNum = Math.floor(data.nextQuoteNum);
 
         saveLocalCache();
         refreshAllUI();
